@@ -1,0 +1,59 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [3.10.x, 3.11.x, 3.12.x]
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    - name: Install uv
+      uses: astral-sh/setup-uv@v3
+      with:
+        version: "latest"
+    
+    - name: Install dependencies
+      run: |
+        uv sync --all-extras --dev
+    
+    - name: Download spaCy model
+      run: |
+        uv run python -m spacy download en_core_web_sm
+    
+    - name: Download NLTK data
+      run: |
+        uv run python -c "
+        import nltk
+        nltk.download('punkt')
+        nltk.download('punkt_tab')
+        nltk.download('stopwords')
+        nltk.download('wordnet')
+        nltk.download('averaged_perceptron_tagger')
+        nltk.download('maxent_ne_chunker')
+        nltk.download('words')
+        nltk.download('gutenberg')
+        nltk.download('omw-1.4')
+        "
+    
+    - name: Run main script
+      run: |
+        uv run python main.py
+    
+    - name: Test notebook execution (if tests exist)
+      run: |
+        # Add notebook testing commands here if needed
+        echo "Notebook tests would run here"

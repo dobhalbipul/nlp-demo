@@ -1,0 +1,15 @@
+beautifulsoup4
+gensim
+kaggle
+kagglehub
+nltk
+pandas
+plotly
+python-docx
+scikit-learn
+spacy
+swifter
+matplotlib
+numpy
+jupyter
+tqdm

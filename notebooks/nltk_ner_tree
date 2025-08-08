@@ -1,0 +1,45 @@
+digraph {
+	0 [label=S]
+	1 [label=NE]
+	0 -> 1
+	2 [label=Apple]
+	1 -> 2
+	3 [label=is]
+	0 -> 3
+	4 [label=looking]
+	0 -> 4
+	5 [label=at]
+	0 -> 5
+	6 [label=buying]
+	0 -> 6
+	7 [label="U.K."]
+	0 -> 7
+	8 [label=startup]
+	0 -> 8
+	9 [label=for]
+	0 -> 9
+	10 [label="$"]
+	0 -> 10
+	11 [label=1]
+	0 -> 11
+	12 [label=billion]
+	0 -> 12
+	13 [label="."]
+	0 -> 13
+	14 [label=NE]
+	0 -> 14
+	15 [label=Steve]
+	14 -> 15
+	16 [label=Jobs]
+	14 -> 16
+	17 [label=founded]
+	0 -> 17
+	18 [label=Apple]
+	0 -> 18
+	19 [label=in]
+	0 -> 19
+	20 [label=1976]
+	0 -> 20
+	21 [label="."]
+	0 -> 21
+}
