@@ -141,6 +141,11 @@ nltk_data/
 *.pkl
 *.pickle
 
+# Large dataset files specifically
+**/IMDB-Dataset.csv
+**/Employee_Data.csv
+**/Brexit.docx
+
 # OS generated files
 .DS_Store
 .DS_Store?
